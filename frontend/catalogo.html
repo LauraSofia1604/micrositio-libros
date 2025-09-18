@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Catálogo de Libros</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* ==== Reset y fuente ==== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(to right, #fff7e6, #ffe6f0);
+            color: #333;
+        }
+
+        /* ==== Header & Navbar ==== */
+        header {
+            background: #ff6f61;
+            padding: 15px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffeb3b;
+            transform: scale(1.1);
+        }
+
+        /* ==== Título principal ==== */
+        h1 {
+            text-align: center;
+            margin: 30px 0;
+            font-size: 2.5rem;
+            color: #ff6f61;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ==== Buscador ==== */
+        .ia-buscador {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .ia-buscador select,
+        .ia-buscador button {
+            padding: 10px 15px;
+            margin: 5px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+        }
+
+        .ia-buscador button {
+            background-color: #ff6f61;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .ia-buscador button:hover {
+            background-color: #e05a4f;
+            transform: scale(1.05);
+        }
+
+        #recomendaciones {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        #recomendaciones ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        #recomendaciones li {
+            background: #fff4f0;
+            display: inline-block;
+            margin: 5px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ==== Catálogo ==== */
+        .catalogo {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+            padding-bottom: 50px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #ffffff, #ffe6f0);
+            border-radius: 15px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            width: 260px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            margin: 10px 0 5px 0;
+            color: #ff6f61;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .card a {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 5px 10px;
+            background-color: #ff6f61;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .card a:hover {
+            background-color: #e05a4f;
+        }
+
+        /* Video e imagen extra */
+        .card video,
+        .card .extra-img {
+            width: 100%;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        /* ==== Footer ==== */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #ff6f61;
+            color: #fff;
+            font-weight: 500;
+            box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">Micrositio Libro</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="catalogo.html">Catálogo</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="mapa.html">Mapa</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <h1>📚 Catálogo de Libros</h1>
+
+    <div class="ia-buscador">
+        <label for="generoSelect"><strong>Elige un género literario:</strong></label><br><br>
+        <select id="generoSelect">
+            <option value="">-- Selecciona un género --</option>
+            <option value="ficcion">Ficción</option>
+            <option value="fantasia">Fantasía</option>
+            <option value="romance">Romance</option>
+            <option value="historia">Historia</option>
+            <option value="misterio">Misterio</option>
+            <option value="ciencia">Ciencia</option>
+        </select>
+        <button onclick="buscarGenero()">Buscar</button>
+    </div>
+
+    <div id="recomendaciones"></div>
+
+    <div class="catalogo">
+<!-- Libro 1 -->
+<div class="card">
+    <img src="https://i.postimg.cc/2SY6jXmk/100-a-os.jpg" alt="Cien Años de Soledad">
+    <h3>Cien Años de Soledad</h3>
+    <p><strong>Autor:</strong> Gabriel García Márquez</p>
+    <p><strong>Género:</strong> Ficción</p>
+    <img class="extra-img" src="https://i.postimg.cc/15jHLwZr/descarga.jpg" alt="Ilustración Cien Años de Soledad">
+    <div class="video-container">
+        <iframe width="100%" height="200" 
+            src="https://www.youtube.com/embed/-mh6HZw0Zl0" 
+            title="Cien Años de Soledad" frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+        </iframe>
+    </div>
+    <p><a href="https://es.wikipedia.org/wiki/Cien_años_de_soledad" target="_blank">Más información</a></p>
+</div>
+
+<!-- Libro 2 -->
+<div class="card">
+    <img src="https://i.postimg.cc/Kj49MN24/descarga-1.jpg" alt="Harry Potter y la Piedra Filosofal">
+    <h3>Harry Potter y la Piedra Filosofal</h3>
+    <p><strong>Autor:</strong> J.K. Rowling</p>
+    <p><strong>Género:</strong> Fantasía</p>
+    <img class="extra-img" src="https://i.postimg.cc/C1x73NdJ/descarga-2.jpg" alt="Ilustración Harry Potter">
+    <div class="video-container">
+        <iframe width="100%" height="200" 
+            src="https://www.youtube.com/embed/HDUvrzaahSY" 
+            title="Harry Potter y la Piedra Filosofal" frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+        </iframe>
+    </div>
+    <p><a href="https://es.wikipedia.org/wiki/Harry_Potter_y_la_piedra_filosofal" target="_blank">Más información</a></p>
+</div>
+
+<!-- Libro 3 -->
+<div class="card">
+    <img src="https://i.postimg.cc/ZKxc523j/descarga-3.jpg" alt="Orgullo y Prejuicio">
+    <h3>Orgullo y Prejuicio</h3>
+    <p><strong>Autor:</strong> Jane Austen</p>
+    <p><strong>Género:</strong> Romance</p>
+    <img class="extra-img" src="https://i.postimg.cc/9QxYG9L7/descarga-4.jpg" alt="Ilustración Orgullo y Prejuicio">
+    <div class="video-container">
+        <iframe width="100%" height="200" 
+            src="https://www.youtube.com/embed/Mk9rtjETySM" 
+            title="Orgullo y Prejuicio" frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+        </iframe>
+    </div>
+    <p><a href="https://es.wikipedia.org/wiki/Orgullo_y_prejuicio" target="_blank">Más información</a></p>
+</div>
+
+<!-- Libro 4 -->
+<div class="card">
+    <img src="https://i.postimg.cc/5thv3SL6/descarga-5.jpg" alt="Sapiens: De Animales a Dioses">
+    <h3>Sapiens: De Animales a Dioses</h3>
+    <p><strong>Autor:</strong> Yuval Noah Harari</p>
+    <p><strong>Género:</strong> Historia</p>
+    <img class="extra-img" src="https://i.postimg.cc/Rh9trCPm/descarga-6.jpg" alt="Ilustración Sapiens">
+    <div class="video-container">
+        <iframe width="100%" height="200" 
+            src="https://www.youtube.com/embed/CSbx5SI960I" 
+            title="Sapiens: De Animales a Dioses" frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+        </iframe>
+    </div>
+    <p><a href="https://es.wikipedia.org/wiki/Sapiens:_De_animales_a_dioses" target="_blank">Más información</a></p>
+</div>
+
+<!-- Libro 5 -->
+<div class="card">
+    <img src="https://i.postimg.cc/g0Z4mJKL/descarga-7.jpg" alt="Sherlock Holmes">
+    <h3>Sherlock Holmes</h3>
+    <p><strong>Autor:</strong> Arthur Conan Doyle</p>
+    <p><strong>Género:</strong> Misterio</p>
+    <img class="extra-img" src="https://i.postimg.cc/Wz27G7c0/descarga-8.jpg" alt="Ilustración Sherlock Holmes">
+    <div class="video-container">
+        <iframe width="100%" height="200" 
+            src="https://www.youtube.com/embed/T9ytV4w1WPA" 
+            title="Sherlock Holmes" frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+        </iframe>
+    </div>
+    <p><a href="https://es.wikipedia.org/wiki/Sherlock_Holmes" target="_blank">Más información</a></p>
+</div>
+
+<!-- Libro 6 -->
+<div class="card">
+    <img src="https://i.postimg.cc/9FgB9T8q/descarga-9.jpg" alt="Breve Historia del Tiempo">
+    <h3>Breve Historia del Tiempo</h3>
+    <p><strong>Autor:</strong> Stephen Hawking</p>
+    <p><strong>Género:</strong> Ciencia</p>
+    <img class="extra-img" src="https://i.postimg.cc/Nfn1FtF6/descarga-10.jpg" alt="Ilustración Breve Historia del Tiempo">
+    <div class="video-container">
+        <iframe width="100%" height="200" 
+            src="https://www.youtube.com/embed/fXNrUeirrjE" 
+            title="Breve Historia del Tiempo" frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+        </iframe>
+    </div>
+    <p><a href="https://es.wikipedia.org/wiki/Historia_del_tiempo" target="_blank">Más información</a></p>
+</div>
+
+
+    <footer>
+        © 2025 Micrositio Libro - Todos los derechos reservados
+    </footer>
+
+    <script>
+        const librosIA = {
+            "ficcion": ["Cien Años de Soledad", "1984", "El Principito", "Don Quijote de la Mancha"],
+            "fantasia": ["Harry Potter y la Piedra Filosofal", "El Hobbit", "Crónicas de Narnia", "Percy Jackson"],
+            "romance": ["Orgullo y Prejuicio", "Romeo y Julieta", "Bajo la misma estrella", "El diario de Noah"],
+            "historia": ["Sapiens: De Animales a Dioses", "Guns, Germs, and Steel", "La Segunda Guerra Mundial", "El Capital"],
+            "misterio": ["Sherlock Holmes", "Asesinato en el Orient Express", "El Código Da Vinci", "La chica del tren"],
+            "ciencia": ["Breve Historia del Tiempo", "Cosmos", "El Universo en una cáscara de nuez", "Fundamentos de Física"]
+        };
+
+        function buscarGenero() {
+            const genero = document.getElementById("generoSelect").value;
+            const contenedor = document.getElementById("recomendaciones");
+            contenedor.innerHTML = "";
+
+            if (genero && librosIA[genero]) {
+                let lista = "<h3>🔎 Libros de '" + genero + "':</h3><ul>";
+                librosIA[genero].forEach(libro => {
+                    lista += "<li>📖 " + libro + "</li>";
+                });
+                lista += "</ul>";
+                contenedor.innerHTML = lista;
+            } else {
+                contenedor.innerHTML = "<p>⚠ Por favor selecciona un género válido.</p>";
+            }
+        }
+    </script>
+</body>
+
+</html>
+<script type="module">
+    import { obtenerProductos } from './api.js';
+
+    const cont = document.getElementById("productos");
+
+    obtenerProductos().then(data => {
+        data.forEach(p => {
+            cont.innerHTML += `
+            <div class="card">
+                <img src="img/${p.imagen}" alt="${p.nombre}">
+                <h3>${p.nombre}</h3>
+                <p>Autor: ${p.autor}</p>
+                <a href="detalle.html?id=${p.id}">Ver detalle</a>
+            </div>
+            `;
+        });
+    }).catch(error => {
+        cont.innerHTML = "<p style='color:red;'>⚠ No se pudieron cargar los libros.</p>";
+        console.error("Error al obtener productos:", error);
+    });
+</script>
+
+

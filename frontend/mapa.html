@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mapa de libros </title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <style>
+        /* ==== Reset y fuente ==== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(to right, #fefcea, #f1da36);
+            color: #333;
+        }
+
+        /* ==== Header & Navbar ==== */
+        header {
+            background: #ff6f61;
+            padding: 15px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffeb3b;
+            transform: scale(1.1);
+        }
+
+        /* ==== Título principal ==== */
+        h1 {
+            text-align: center;
+            margin: 30px 0;
+            font-size: 2.5rem;
+            color: #ff6f61;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ==== Estilo del mapa ==== */
+        #map {
+            height: 500px;
+            width: 90%;
+            max-width: 1100px;
+            margin: 20px auto 50px auto;
+            border-radius: 15px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+            border: 3px solid #ff6f61;
+        }
+
+        /* ==== Footer opcional ==== */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #ff6f61;
+            color: #fff;
+            font-weight: 500;
+            box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ==== Header ==== -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">Micrositio Libro</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="catalogo.html">libros </a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="mapa.html">Mapa</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <h1>nuestras librerias </h1>
+
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script>
+        // Crear mapa centrado en Colombia
+        var map = L.map('map').setView([4.7110, -74.0721], 6);
+
+        // Añadir capa de OpenStreetMap
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        // --- Puntos A, B y C ---
+        var puntos = [
+            {
+                nombre: "Punto A - mexico",
+                coords: [ 23.634501 ,  -102.552784],
+                descripcion: "Es el décimo cuarto país más extenso del mundo, origen de la libreri A."
+            },
+            {
+                nombre: "Punto B - italia",
+                coords: [41.87194, 12.56738],
+                descripcion: "Es un centro cultural de gran importancia, influyendo en el arte, la música y la literatura. , origen de la libreria B."
+            },
+            {
+                nombre: "Punto C - rusia ",
+                coords: [ 61.52401, 105.318756],
+                descripcion: "La cultura rusa es un rico mosaico de influencias eslavas, bizantinas y europeas, caracterizada por su fuerte tradición literaria, origen de la libreria  C."
+            }
+        ];
+
+        // Añadir marcadores
+        puntos.forEach(function(p) {
+            L.marker(p.coords).addTo(map)
+                .bindPopup("<b>" + p.nombre + "</b><br>" + p.descripcion);
+        });
+    </script>
+
+    <footer>
+        © 2025 Micrositio Libro - Todos los derechos reservados
+    </footer>
+</body>
+
+</html>

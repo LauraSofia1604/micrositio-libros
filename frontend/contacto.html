@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>📩 Contacto - Micrositio Libro</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        :root {
+            --primary: #ff6f61;
+            --secondary: #fff7e6;
+            --card-bg: #ffffff;
+            --text-muted: #555;
+            --success: #28a745;
+            --danger: #b00020;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--secondary);
+            color: #222;
+        }
+
+        /* ==== Navbar ==== */
+        .navbar {
+            background: linear-gradient(90deg, #ff6f61, #ffb399);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .navbar .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+            padding: 4px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #fff;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a[style]::after {
+            width: 100%;
+        }
+
+        /* ==== Main ==== */
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .contact-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .contact-card h1 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        .contact-card p {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        form {
+            display: grid;
+            gap: 18px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            font-size: 1rem;
+            background: #fafafa;
+            transition: border 0.3s, box-shadow 0.3s;
+        }
+
+        input:focus,
+        textarea:focus {
+            border: 2px solid var(--primary);
+            outline: none;
+            box-shadow: 0 0 8px rgba(255, 111, 97, 0.3);
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .row {
+            display: flex;
+            gap: 18px;
+        }
+
+        .row .col {
+            flex: 1;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 22px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s, box-shadow 0.2s;
+            width: fit-content;
+        }
+
+        .btn:hover {
+            background: #e05a4f;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(224, 90, 79, 0.4);
+        }
+
+        .mensaje,
+        .error {
+            margin-top: 14px;
+            padding: 14px 16px;
+            border-radius: 10px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .mensaje {
+            background: #e9f9ee;
+            color: var(--success);
+            border: 1px solid #c7f0d0;
+        }
+
+        .error {
+            background: #fff0f0;
+            color: var(--danger);
+            border: 1px solid #f2c7c7;
+        }
+
+        .info-inline {
+            margin-left: 12px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* ==== Responsive ==== */
+        @media (max-width: 600px) {
+            .row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">📚 Micrositio Libro</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="catalogo.html">Catálogo</a></li>
+                <li><a href="contacto.html" style="text-decoration:underline">Contacto</a></li>
+                <li><a href="mapa.html">Mapa</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="contact-card" aria-labelledby="contactTitle">
+            <h1 id="contactTitle">📩 Contáctanos</h1>
+            <p>¿Tienes recomendaciones o sugerencias sobre nuestros libros?</p>
+
+            <form id="formContacto" novalidate>
+                <div class="row">
+                    <div class="col">
+                        <label for="nombre">Nombre completo</label>
+                        <input id="nombre" name="nombre" type="text" placeholder="Tu nombre" required>
+                    </div>
+                    <div class="col">
+                        <label for="email">Correo electrónico</label>
+                        <input id="email" name="email" type="email" placeholder="tucorreo@ejemplo.com" required>
+                    </div>
+                </div>
+
+                <label for="asunto">Asunto</label>
+                <input id="asunto" name="asunto" type="text" placeholder="¿Sobre qué nos escribes?" required>
+
+                <label for="mensaje">Mensaje</label>
+                <textarea id="mensaje" name="mensaje" placeholder="Escribe tu mensaje..." required></textarea>
+
+                <div>
+                    <button class="btn" type="submit">Enviar mensaje</button>
+                    <span class="info-inline" id="statusInline" aria-live="polite"></span>
+                </div>
+
+                <div class="mensaje" id="mensajeOk" role="status">✅ Gracias — tu mensaje ha sido enviado con éxito.</div>
+                <div class="error" id="mensajeError" role="alert">❌ Ocurrió un error. Intenta de nuevo.</div>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        (function () {
+            const form = document.getElementById('formContacto');
+            const ok = document.getElementById('mensajeOk');
+            const err = document.getElementById('mensajeError');
+            const statusInline = document.getElementById('statusInline');
+
+            form.addEventListener('submit', function (ev) {
+                ev.preventDefault();
+                const nombre = document.getElementById('nombre').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const asunto = document.getElementById('asunto').value.trim();
+                const mensaje = document.getElementById('mensaje').value.trim();
+
+                if (!nombre || !email || !asunto || !mensaje) {
+                    err.textContent = 'Por favor completa todos los campos.';
+                    err.style.display = 'block';
+                    ok.style.display = 'none';
+                    return;
+                }
+
+                err.style.display = 'none';
+                statusInline.textContent = 'Enviando...';
+
+                setTimeout(() => {
+                    ok.style.display = 'block';
+                    statusInline.textContent = 'Enviado';
+                    form.reset();
+
+                    setTimeout(() => {
+                        ok.style.display = 'none';
+                        statusInline.textContent = '';
+                    }, 4000);
+                }, 900);
+            });
+        })();
+    </script>
+
+</body>
+
+</html>
