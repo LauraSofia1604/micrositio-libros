@@ -232,6 +232,7 @@
     <h3>Cien Años de Soledad</h3>
     <p><strong>Autor:</strong> Gabriel García Márquez</p>
     <p><strong>Género:</strong> Ficción</p>
+    <p><a href="detalle.html?id=1">Ver detalle</a></p>
     <img class="extra-img" src="https://i.postimg.cc/15jHLwZr/descarga.jpg" alt="Ilustración Cien Años de Soledad">
     <div class="video-container">
         <iframe width="100%" height="200" 
@@ -250,6 +251,7 @@
     <h3>Harry Potter y la Piedra Filosofal</h3>
     <p><strong>Autor:</strong> J.K. Rowling</p>
     <p><strong>Género:</strong> Fantasía</p>
+    <p><a href="detalle.html?id=2">Ver detalle</a></p>
     <img class="extra-img" src="https://i.postimg.cc/C1x73NdJ/descarga-2.jpg" alt="Ilustración Harry Potter">
     <div class="video-container">
         <iframe width="100%" height="200" 
@@ -268,6 +270,7 @@
     <h3>Orgullo y Prejuicio</h3>
     <p><strong>Autor:</strong> Jane Austen</p>
     <p><strong>Género:</strong> Romance</p>
+    <p><a href="detalle.html?id=3">Ver detalle</a></p>
     <img class="extra-img" src="https://i.postimg.cc/9QxYG9L7/descarga-4.jpg" alt="Ilustración Orgullo y Prejuicio">
     <div class="video-container">
         <iframe width="100%" height="200" 
@@ -286,6 +289,7 @@
     <h3>Sapiens: De Animales a Dioses</h3>
     <p><strong>Autor:</strong> Yuval Noah Harari</p>
     <p><strong>Género:</strong> Historia</p>
+    <p><a href="detalle.html?id=4">Ver detalle</a></p>
     <img class="extra-img" src="https://i.postimg.cc/Rh9trCPm/descarga-6.jpg" alt="Ilustración Sapiens">
     <div class="video-container">
         <iframe width="100%" height="200" 
@@ -304,6 +308,7 @@
     <h3>Sherlock Holmes</h3>
     <p><strong>Autor:</strong> Arthur Conan Doyle</p>
     <p><strong>Género:</strong> Misterio</p>
+    <p><a href="detalle.html?id=5">Ver detalle</a></p>
     <img class="extra-img" src="https://i.postimg.cc/Wz27G7c0/descarga-8.jpg" alt="Ilustración Sherlock Holmes">
     <div class="video-container">
         <iframe width="100%" height="200" 
@@ -322,6 +327,7 @@
     <h3>Breve Historia del Tiempo</h3>
     <p><strong>Autor:</strong> Stephen Hawking</p>
     <p><strong>Género:</strong> Ciencia</p>
+    <p><a href="detalle.html?id=6">Ver detalle</a></p>
     <img class="extra-img" src="https://i.postimg.cc/Nfn1FtF6/descarga-10.jpg" alt="Ilustración Breve Historia del Tiempo">
     <div class="video-container">
         <iframe width="100%" height="200" 
@@ -369,26 +375,3 @@
 </body>
 
 </html>
-<script type="module">
-    import { obtenerProductos } from './api.js';
-
-    const cont = document.getElementById("productos");
-
-    obtenerProductos().then(data => {
-        data.forEach(p => {
-            cont.innerHTML += `
-            <div class="card">
-                <img src="img/${p.imagen}" alt="${p.nombre}">
-                <h3>${p.nombre}</h3>
-                <p>Autor: ${p.autor}</p>
-                <a href="detalle.html?id=${p.id}">Ver detalle</a>
-            </div>
-            `;
-        });
-    }).catch(error => {
-        cont.innerHTML = "<p style='color:red;'>⚠ No se pudieron cargar los libros.</p>";
-        console.error("Error al obtener productos:", error);
-    });
-</script>
-
-
